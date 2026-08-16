@@ -1,3 +1,13 @@
+# 0.2.0
+
+* Custom fan speed now accepts any value between 0 and 255
+* Gigabyte Gaming (2025+) models are now supported
+* Support for the Aero X16 is fixed
+* Dual-fan speed adjustment behavior now properly supported on 2021+ models
+* Added PWM nodes in sysfs and HWMON, but currently read-only
+* Support light sensor if present
+* Read power-on time from embedded controller
+
 # 0.1.0
 
 * Support silent mode on old Aero models
