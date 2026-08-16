@@ -17,7 +17,7 @@ Aero/AORUS laptops currently support six fan modes. They are implemented in the 
 - Normal mode
 - Silent mode
 - Gaming mode
-- Custom mode
+- Custom mode (allows setting fan curve)
 - Auto mode
 - Fixed mode
 
@@ -75,7 +75,9 @@ Aero/AORUS laptops support a charging limit. Charging mode must be set to custom
 echo '80' | sudo tee /sys/devices/platform/aorus_laptop/charge_limit
 ```
 
-## Fan curve data (added in version 0.1.0)
+# 0.1.0 nodes
+
+## Fan curve data
 
 Aero/AORUS laptops support setting a custom fan curve. Custom fan mode must be enabled for it to take effect.
 
@@ -100,13 +102,13 @@ echo '2' | sudo tee /sys/devices/platform/aorus_laptop/fan_curve_index
 echo '32567' | sudo tee /sys/devices/platform/aorus_laptop/fan_curve_data
 ```
 
-## Battery cycle (added in version 0.1.0)
+## Battery cycle
 
 Aero/AORUS laptops support battery cycles, but are only accessible through the embedded controller. Older models are likely to read 0 due to older Gigabyte firmware. Because there are two different battery cycle numbers, only the highest one is printed. This node is read-only.
 
 **Node:** `/sys/devices/platform/aorus_laptop/battery_cycle`
 
-## GPU boost (added in version 0.1.0)
+## GPU boost
 
 **Disclaimer:** Models older than the [Aero 15 X9 Series](https://www.gigabyte.com/Laptop/AERO-15--RTX-20-Series) do not support this, as it requires NVIDIA's Dynamic Boost from their Max-Q technologies.
 
@@ -122,7 +124,7 @@ Laptops with RTX 3000 series GPUs or newer have three different modes, while old
 echo '1' | sudo tee /sys/devices/platform/aorus_laptop/gpu_boost
 ```
 
-## USB toggles (added in version 0.1.0)
+## USB toggles
 
 Aero/AORUS laptops support USB power output when they are asleep (S3) or in hibernation (S4). Newer models have dropped the latter, and will return 0 by default. These toggles are currently read-only.
 
@@ -133,13 +135,15 @@ Aero/AORUS laptops support USB power output when they are asleep (S3) or in hibe
 /sys/devices/platform/aorus_laptop/usb_charge_s4_toggle
 ```
 
-## Power on time (added in version 0.2.0)
+# 0.2.0 nodes
+
+## Power on time
 
 Aero/AORUS laptops support "power on time", though its use is unknown. This node is read-only.
 
 **Node:** `/sys/devices/platform/aorus_laptop/power_on_time`
 
-## Light sensor (added in version 0.2.0)
+## Light sensor
 
 Aero/AORUS laptops support light sensors, but it's only equipped on some models. If no light sensor is installed, it will simply return `0` by default. This node is read-only.
 
@@ -153,7 +157,7 @@ All VE and newer models (e.g. Aero 16 XE5) return four 8-bit values, while older
 
 **Node:** `/sys/devices/platform/aorus_laptop/light_sensor`
 
-## PWM (added in version 0.2.0)
+## PWM
 
 **Disclaimers:**
 
